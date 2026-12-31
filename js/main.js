@@ -13,7 +13,7 @@ const tags = [
   [3, 2.6, 1.2, 7.4, '<i></i>Access'], [3, -11.2, 1.4, -5, '<i></i>Power'], [3, 9, 1.2, -3.5, '<i></i>Floor area'], [3, 11, 0.6, 13, '<i></i>Parking'],
   [7, 0, 0, 0, '<i></i>Right size', '', 2], [7, 0, 0, 0, '<i></i>Right budget', '', 4], [7, 0, 0, 0, '<i></i>Ready to move', '', 9],
 ].map(([s, x, y, z, h, c = '', who]) => ({ s, x, y, z, who, e: el(h, '', 'tag ' + c) }));
-const finder = el('<img src="img/empty.webp" alt=""><div id="flash"></div>', 'finder'), phone = el('<div><small>Baylight<span>Sponsored</span></small><img src="img/fitted.webp" alt=""><b>Office to let, Coimbatore</b><p>3,600 sq ft with parking</p><em>Walk through in 3D</em></div>', 'phone');
+const finder = el('<img src="img/empty.webp" alt=""><div id="flash"></div>', 'finder'), phone = el('<div><small>Vacant to Signed<span>Sponsored</span></small><img src="img/fitted.webp" alt=""><b>Office to let, Coimbatore</b><p>3,600 sq ft with parking</p><em>Walk through in 3D</em></div>', 'phone');
 const deed = el('<b>Lease agreement</b><u></u><u></u><u style="width:62%"></u><svg viewBox="0 0 170 56"><path pathLength="1" d="M6 40C18 10 30 4 30 18S14 52 26 44s16-24 24-22-8 20 2 19 10-16 17-15-4 17 5 14 8-13 14-13 0 14 8 12 18-34 24-34-12 36-2 35 20-20 44-22"/></svg><span>Signed</span>', 'deed');
 
 let W = innerWidth, H = innerHeight, world, raw = 0, t = 0, centres = [], shotDone = false, lastDraw = 0, slow = 0, frames = 0, px = 0, py = 0;

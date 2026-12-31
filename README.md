@@ -1,6 +1,6 @@
-# Baylight
+# Vacant to Signed
 
-A sample website for a commercial property leasing service in Coimbatore and Trichy. Baylight is a working name.
+A sample website for a commercial property leasing service in Coimbatore and Trichy.
 
 Live: https://kevcode-absurd.github.io/baylight/
 
