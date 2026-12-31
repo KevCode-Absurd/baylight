@@ -1,7 +1,7 @@
 // One unbroken walk. Every photograph has an open door in it, and the next photograph is what you see through the door.
 import { $, $$, clamp, smooth, mix, still, glide } from '../shared/ui.js';
 const ROOMS = [ // photo, doorway in the photo (left, top, right, bottom), where to look on a narrow screen
-  { n: 1, d: [0.4604, 0.5339, 0.5391, 0.7899], look: [0, 0] }, { n: 2, d: [0.4648, 0.395, 0.5312, 0.5677], look: [-0.34, 0.34] }, { n: 3, d: [0.4629, 0.4288, 0.5337, 0.6467], look: [-0.37, 0.36] }, { n: 7, d: [0.4678, 0.4349, 0.5317, 0.599], look: [-0.2, 0], line: 1 },
+  { n: 1, d: [0.4639, 0.6415, 0.5366, 0.7908], look: [0, 0] }, { n: 2, d: [0.4648, 0.395, 0.5312, 0.5677], look: [-0.34, 0.34] }, { n: 3, d: [0.4629, 0.4288, 0.5337, 0.6467], look: [-0.37, 0.36] }, { n: 7, d: [0.4678, 0.4349, 0.5317, 0.599], look: [-0.2, 0], line: 1 },
   { n: 5, d: [0.4707, 0.467, 0.5269, 0.6528], look: [-0.34, 0.36] }, { n: 6, d: [0.4556, 0.3663, 0.5439, 0.6224], look: [-0.36, 0.35] }, { n: 7, d: [0.4678, 0.4349, 0.5317, 0.599], look: [-0.3, 0.3] }, { n: 8, d: [0.4585, 0.3125, 0.54, 0.5677], look: [-0.34, 0.34] }, { n: 9, d: null, look: [-0.3, 0.3] },
 ];
 const N = ROOMS.length, film = $('#film'), cv = $('#view'), items = $$('#rooms li'), caps = $$('.cap'), small = Math.min(innerWidth, innerHeight) < 700 && devicePixelRatio < 2.5;
@@ -9,7 +9,7 @@ const gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPrefer
 const VS = `#version 300 es
 in vec2 p; out vec2 s; void main() { s = p; gl_Position = vec4(p, 0., 1.); }`;
 const FS = `#version 300 es
-precision highp float; in vec2 s; out vec4 o; uniform sampler2D A, B; uniform vec2 res, look, cur; uniform vec4 dA; uniform float z, k, t, lineA, lineB, open, seen, panA, panB, have;
+precision highp float; in vec2 s; out vec4 o; uniform sampler2D A, B; uniform vec2 res, look, cur; uniform vec4 dA; uniform float warp, z, k, t, lineA, lineB, open, seen, panA, panB, have;
 const float AR = 1.77778;
 vec2 cover() { float a = res.x / res.y; return a > AR ? vec2(1., AR / a) : vec2(a / AR, 1.); }
 float lum(vec3 c) { return dot(c, vec3(.3, .59, .11)); }
@@ -25,12 +25,12 @@ void main() {
   vec2 cv = cover(), sc = vec2(s.x, -s.y), D = (dA.xy + dA.zw) * .5, hs = (dA.zw - dA.xy) * .5;
   // Things near you move faster than the door: part zoom, part walk.
   vec2 base = vec2(.5 + panA, .5), Ds = (D - base) / cv * 2., m = sc - look * .02;
-  vec2 q = m - Ds; float r = max(abs(q.x) * res.x / res.y, abs(q.y)) + 1e-4, u1 = r / z, r0 = .34, bx = r < r0 * z ? u1 : 1. / (1. / r + (1. - 1. / z) / r0); float rr = mix(u1, bx, .32);
+  vec2 q = m - Ds; float r = max(abs(q.x) * res.x / res.y, abs(q.y)) + 1e-4, u1 = r / z, r0 = .34, bx = r < r0 * z ? u1 : 1. / (1. / r + (1. - 1. / z) / r0); float rr = mix(u1, bx, warp);
   vec2 uA = base + (Ds + q * (rr / r)) * cv * .5 / 1.045; uA = mix(D, uA, 1.);
   vec3 a = texture(A, uA).rgb; a = draw(A, uA, a, lineA, cur);
   vec2 dd = abs(uA - D) - hs; vec2 px = fwidth(uA) + 1e-5; float ins = (1. - smoothstep(-px.x, px.x, dd.x)) * (1. - smoothstep(-px.y, px.y, dd.y)) * have;
   if (ins > .001) {
-    vec2 c0 = mix(Ds, vec2(0.), open); vec2 uB = vec2(.5 + panB, .5) + (m - c0) / k * cv * .5 / 1.045; vec3 b = texture(B, clamp(uB, .001, .999)).rgb; b = draw(B, uB, b, lineB, vec2(9.));
+    vec2 c0 = mix(Ds, vec2(0.), open); vec2 uB = vec2(.5 + panB, .5) + (m - c0) / k * cv * .5 / 1.045; vec3 b = texture(B, clamp(1. - abs(1. - abs(uB)), .001, .999)).rgb; b = draw(B, uB, b, lineB, vec2(9.));
     vec3 light = vec3(1., .985, .95); float edge = max(dd.x / hs.x, dd.y / hs.y); b = mix(light, b, seen * smoothstep(-.0, -.35 * (1. - open) - .001, edge) + 0.); a = mix(a, b, ins); }
   float gd = length(max(dd * vec2(AR, 1.), 0.)); a += vec3(1., .95, .84) * exp(-gd * 13. / sqrt(z)) * .34 * have * (1. - open * .9) * (1. - ins) * (1. - lineA);
   o = vec4(a, 1.); }`;
@@ -58,8 +58,8 @@ let pos = 0, S = { i: 0, x: 0, z: 1, pan: 0 }, shotReq = null, shots = 0;
 const cover = () => { const a = W / H, k = 16 / 9; return a > k ? [1, k / a] : [a / k, 1]; };
 // Where a point of the photograph is on screen right now.
 function at(u, v, r = ROOMS[S.i]) {
-  const c = cover(), D = r.d ? [(r.d[0] + r.d[2]) / 2, (r.d[1] + r.d[3]) / 2] : [0.5, 0.5], bx = 0.5 + S.pan, Ds = [(D[0] - bx) / c[0] * 2, (D[1] - 0.5) / c[1] * 2], q = [(u - bx) * 2 / c[0] * 1.045 - Ds[0], (v - 0.5) * 2 / c[1] * 1.045 - Ds[1]], rr = Math.max(Math.abs(q[0]) * W / H, Math.abs(q[1])) + 1e-4;
-  let lo = 0, hi = 40; for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2, u1 = m / S.z, b = m < 0.34 * S.z ? u1 : 1 / (1 / m + (1 - 1 / S.z) / 0.34); if (mix(u1, b, 0.32) < rr) lo = m; else hi = m; }
+  const c = cover(), D = r.d ? [(r.d[0] + r.d[2]) / 2, (r.d[1] + r.d[3]) / 2] : [0.5, 0.5], bx = 0.5 + S.pan, Ds = [(D[0] - bx) / c[0] * 2, (D[1] - 0.5) / c[1] * 2], q = [(u - bx) * 2 / c[0] * 1.045 - Ds[0], (v - 0.5) * 2 / c[1] * 1.045 - Ds[1]], rr = Math.max(Math.abs(q[0]) * W / H, Math.abs(q[1])) + 1e-4, wp = S.i ? 0.32 : 0;
+  let lo = 0, hi = 40; for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2, u1 = m / S.z, b = m < 0.34 * S.z ? u1 : 1 / (1 / m + (1 - 1 / S.z) / 0.34); if (mix(u1, b, wp) < rr) lo = m; else hi = m; }
   const f = lo / rr; return [((Ds[0] + q[0] * f + ptr.sx * 0.02) + 1) / 2 * W, ((Ds[1] + q[1] * f + ptr.sy * 0.02) + 1) / 2 * H];
 }
 // Lay a flat poster on to four corners.
@@ -87,7 +87,7 @@ glide({
     const hx = (0.5 - c[0] / 2) * 0.96, pan = q => tall ? (q.look[0] * smooth(0.06, 0.24, x) * (1 - smooth(0.27, 0.45, x)) + q.look[1] * smooth(0.27, 0.45, x) * (1 - smooth(0.5, 0.64, x))) : 0; S = { i, x, z, pan: clamp(pan(r), -hx, hx) }; const drift = i === N - 1 && tall ? Math.sin(time * 0.22) * 0.3 : 0; S.pan += clamp(drift, -hx, hx);
     const A = tex[r.n], B = nx && tex[nx.n]; if (!A?.t) return; cv.style.opacity = 1;
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, (B?.t) || A.t);
-    gl.uniform2f(U.res, W, H); gl.uniform2f(U.look, ptr.sx, ptr.sy); gl.uniform4f(U.dA, ...(r.d || [0.49, 0.49, 0.51, 0.51])); gl.uniform1f(U.z, z); gl.uniform1f(U.k, Math.pow(clamp(z / zEnd), 0.48)); gl.uniform1f(U.open, e); gl.uniform1f(U.seen, B?.t ? smooth(0.42, 0.7, x) : 0); gl.uniform1f(U.panA, S.pan); gl.uniform1f(U.panB, 0); gl.uniform1f(U.have, r.d ? 1 : 0);
+    gl.uniform2f(U.res, W, H); gl.uniform2f(U.look, ptr.sx, ptr.sy); gl.uniform4f(U.dA, ...(r.d || [0.49, 0.49, 0.51, 0.51])); gl.uniform1f(U.z, z); gl.uniform1f(U.warp, i ? 0.32 : 0); gl.uniform1f(U.k, Math.pow(clamp(z / zEnd), 0.48)); gl.uniform1f(U.open, e); gl.uniform1f(U.seen, B?.t ? smooth(0.42, 0.7, x) : 0); gl.uniform1f(U.panA, S.pan); gl.uniform1f(U.panB, 0); gl.uniform1f(U.have, r.d ? 1 : 0);
     gl.uniform1f(U.lineA, r.line ? 1 - smooth(0.74, 0.92, x) : 0); gl.uniform1f(U.lineB, nx?.line ? 1 : 0);
     if (r.line) { const cx = still ? 0.5 : ptr.x || Math.sin(time * 0.6) * 0.6, u = 0.5 + S.pan + (tall ? Math.sin(time * 0.6) * 0.5 : cx) * c[0] * 0.5, v = 0.5 + (tall ? -0.15 : ptr.y * 0.5) * c[1]; gl.uniform2f(U.cur, u, v); } else gl.uniform2f(U.cur, 9, 9);
     gl.drawArrays(gl.TRIANGLES, 0, 3); if (shotReq) { snap(shotReq); shotReq = null; }

@@ -108,7 +108,7 @@ export function createScene(canvas, { small = false, still = false } = {}) {
   scene.add(sun, sun.target, hemi);
 
   // Landscape
-  scene.add(terrain(M.land, small ? 150 : 230), road(M.land, 3.0, 0.05, '#a7a88a'), road(M.land, 2.35, 0.1, '#c9c0ae'));
+  scene.add(terrain(M.land, small ? 150 : 230), road(M.land, 2.52, 0.08, '#dddcd4'), road(M.land, 2.35, 0.1, '#7f8385'));
   const P = plantings(small ? 0.45 : 1);
   scene.add(scatter(rainTree(1, small ? 1300 : 2600), M.leaf, P.near), scatter(rainTree(2, small ? 420 : 760), M.leaf, P.far.filter((_, i) => i % 2)), scatter(rainTree(5, small ? 420 : 760), M.leaf, P.far.filter((_, i) => !(i % 2))));
   scene.add(scatter(palm(4), M.leaf, P.palms), scatter(grassTuft(), M.grass, P.grass, false));
@@ -130,19 +130,19 @@ export function createScene(canvas, { small = false, still = false } = {}) {
   mull(1.4, 0, 7.02, 3.4); mull(3.9, 0, 7.02, 3.4); wall(24, 0.06, 0.1, DARK, 0, 2.55, 7.02);
   for (let z = -1; z <= 6; z += 1.2) mull(12.1, 0, z, 3.4);
   glass.box(13.2, 3.3, 0.03, '#fff', -5.4, 0.05, 7.02).box(7.9, 3.3, 0.03, '#fff', 8, 0.05, 7.02).box(0.03, 3.3, 8.8, '#fff', 12.12, 0.05, 2.4);
-  // Two floors above, wrapped in timber fins
+  // Two more office floors: one window, repeated
+  const ALU = '#f3f5f4';
   for (const [f, y] of [[0, 3.4], [1, 6.95]]) {
-    wall(25.8 + f * 0.5, 0.36, 16 + f * 0.6, '#f2f0ea', 0, y, 0.35);
-    wall(23.6, 3.2, 0.22, CON, 0, y + 0.36, -6.9); wall(0.22, 3.2, 13.4, CON, -11.8, y + 0.36, -0.3);
-    for (let i = 0; i <= 12; i++) mull(-11.8 + i * 1.966, y + 0.36, 6.3, 3.2);
-    for (let i = 0; i < 7; i++) mull(11.8, y + 0.36, -6 + i * 2, 3.2);
-    glass.box(23.6, 3.15, 0.03, '#fff', 0, y + 0.38, 6.3).box(0.03, 3.15, 13, '#fff', 11.82, y + 0.38, -0.2);
-    const a = f ? -11.6 : -1.4, n = f ? 34 : 38; for (let i = 0; i < n; i++) wall(0.07, 3.2, 0.34, i % 3 ? WOOD : '#94683f', a + i * 0.345, y + 0.36, 7.35);
-    if (f) for (let i = 0; i < 34; i++) wall(0.34, 3.2, 0.07, i % 3 ? WOOD : '#94683f', 12.65, y + 0.36, -6.5 + i * 0.26);
+    wall(24.9, 0.42, 14.5, ALU, 0, y, 0);
+    wall(24.4, 3.2, 0.22, CON, 0, y + 0.36, -7.1); wall(0.22, 3.2, 14, CON, -12.2, y + 0.36, 0);
+    for (let i = 0; i <= 16; i++) wall(i % 4 ? 0.1 : 0.34, 3.2, i % 4 ? 0.2 : 0.36, ALU, -12.2 + i * 1.525, y + 0.36, 7.08);
+    for (let i = 0; i <= 9; i++) wall(0.2, 3.2, i % 3 ? 0.1 : 0.34, ALU, 12.26, y + 0.36, -6.9 + i * 1.55);
+    wall(24.4, 0.07, 0.12, ALU, 0, y + 1.25, 7.08);
+    glass.box(24.2, 3.15, 0.03, '#fff', 0, y + 0.38, 7.0).box(0.03, 3.15, 13.8, '#fff', 12.2, y + 0.38, 0);
     for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) lamps.box(2.6, 0.05, 0.16, '#fff', -9.4 + i * 4.7, y + 3.3, -4.6 + j * 4);
   }
   for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) lamps.box(2.6, 0.04, 0.14, '#fff', -9.4 + i * 4.7, 3.34, -4.6 + j * 4.4);
-  wall(26.8, 0.42, 17.2, '#f2f0ea', 0, 10.5, 0.6); wall(24, 0.5, 13.6, '#d6d2c7', 0, 10.92, -0.2); wall(7, 0.16, 2.6, WOOD, 2.6, 3.0, 8.4);
+  wall(24.9, 1.1, 14.5, ALU, 0, 10.5, 0); for (const [x, z] of [[-7, -2], [-3.6, -2], [6.2, -3]]) wall(2.2, 1.1, 1.5, '#c4cac9', x, 11.6, z); wall(6.4, 0.16, 2.8, ALU, 2.6, 3.0, 8.4);
   scene.add(mesh(base, M.free), mesh(shell, M.shell), mesh(glass, M.glass, false), mesh(lamps, M.lamp, false));
 
   // Bare concrete, poured in bays
@@ -205,7 +205,7 @@ export function createScene(canvas, { small = false, still = false } = {}) {
     float ns(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
     void main() {
       vec4 p = uInv * vec4(vUv * 2. - 1., texture2D(tZ, vUv).x * 2. - 1., 1.); p /= p.w; vec4 q = uPV * p; vec2 u = q.xy / q.w * .5 + .5;
-      float a = smoothstep(uR - 16., uR + 16., min(length(p.xz) + ns(p.xz * .16) * 9., 150.)); vec2 e = smoothstep(vec2(-.09), vec2(-.03), u) * smoothstep(vec2(-.09), vec2(-.03), 1. - u); a *= e.x * e.y;
+      float a = smoothstep(uR - 16., uR + 16., min(length(p.xz) + ns(p.xz * .16) * 9., 150.)); float ed = mix(-.09, .03, clamp((uR + 18.) / 30., 0., 1.)); vec2 e = smoothstep(vec2(ed), vec2(ed + .06), u) * smoothstep(vec2(ed), vec2(ed + .06), 1. - u); a *= e.x * e.y;
       vec3 c = texture2D(tP, u).rgb; float d = distance(p.xyz, uEye);
       float m = ns(p.xz * .021 + vec2(uTime * .05, 0.)) * ns(p.xz * .05 - vec2(uTime * .035, uTime * .01)); m *= smoothstep(150., 230., d) * smoothstep(46., 12., p.y) * step(d, 560.);
       gl_FragColor = vec4(mix(c, uMistCol, clamp(m * 1.3, 0., .4) * uHaze), a);

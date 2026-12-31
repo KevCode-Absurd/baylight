@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), DATA = path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data')), PORT = +process.env.PORT || 4180;
-const PUBLIC = /^\/(index\.html|dev\.html|css\/[\w.-]+|js\/[\w.-]+|fonts\/[\w.-]+|img\/[\w./-]+|paths\/[\w./-]+|vendor\/three\/[\w./-]+)$/;
+const PUBLIC = /^\/(index\.html|dev\.html|css\/[\w.-]+|js\/[\w.-]+|fonts\/[\w.-]+|img\/[\w./-]+|(?:paths|home)\/[\w./-]+|vendor\/three\/[\w./-]+)$/;
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', woff2: 'font/woff2', jpg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml', webp: 'image/webp' };
 const MAX = 60 * 1024 * 1024, FIELDS = ['intent', 'type', 'city', 'area', 'size', 'rent', 'parking', 'bays', 'power', 'fitout', 'available', 'notes', 'name', 'phone', 'email'];
 await mkdir(path.join(DATA, 'photos'), { recursive: true });
