@@ -43,11 +43,11 @@ form.addEventListener('submit', async e => {
   if (badN || badP) { say(badN && badP ? 'Add your name and a phone number we can call.' : badN ? 'Add your name.' : 'Add a phone number with at least 10 digits.'); (badN ? n : p).focus(); return; }
   if (live) {
     send.disabled = true; const d = new FormData(form); d.delete('photos'); for (const k of ['size', 'rent', 'bays']) d.set(k, digits(val(k))); if (val('intent') === 'property') photos.forEach(x => d.append('photos', x.f, x.f.name));
-    try { const r = await fetch('api/enquiries', { method: 'POST', body: d }), j = await r.json(); if (!r.ok) throw Error(j.error); } catch (x) { say(x instanceof TypeError ? 'We could not reach the server. Check your connection and send it again.' : x.message); return; } finally { send.disabled = false; }
+    try { const r = await fetch(new URL('../api/enquiries', import.meta.url), { method: 'POST', body: d }), j = await r.json(); if (!r.ok) throw Error(j.error); } catch (x) { say(x instanceof TypeError ? 'We could not reach the server. Check your connection and send it again.' : x.message); return; } finally { send.disabled = false; }
   }
   const h = done.querySelector('h3'), t = done.querySelector('p'); h.textContent = live ? 'We have it' : 'That is how it will feel'; t.textContent = live ? `Thank you, ${n.value.trim()}. We will call ${p.value.trim()} to take it from here.` : 'This is a design preview, so nothing was saved or sent. On the finished site, we would now call you back.';
   form.hidden = true; done.hidden = false; done.focus(); done.scrollIntoView({ block: 'center' });
 });
 // GitHub Pages has no database; the closing message says so after sending.
-(async () => { if (!/\.github\.io$/.test(location.hostname)) try { live = (await fetch('api/enquiries', { method: 'HEAD' })).status === 204; } catch { /* stays a preview */ } })();
+(async () => { if (!/\.github\.io$/.test(location.hostname)) try { live = (await fetch(new URL('../api/enquiries', import.meta.url), { method: 'HEAD' })).status === 204; } catch { /* stays a preview */ } })();
 mode();

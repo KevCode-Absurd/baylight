@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), DATA = path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data')), PORT = +process.env.PORT || 4180;
-const PUBLIC = /^\/(index\.html|dev\.html|css\/[\w.-]+|js\/[\w.-]+|fonts\/[\w.-]+|img\/[\w.-]+|vendor\/three\/[\w./-]+)$/;
+const PUBLIC = /^\/(index\.html|dev\.html|css\/[\w.-]+|js\/[\w.-]+|fonts\/[\w.-]+|img\/[\w./-]+|paths\/[\w./-]+|vendor\/three\/[\w./-]+)$/;
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', woff2: 'font/woff2', jpg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml', webp: 'image/webp' };
 const MAX = 60 * 1024 * 1024, FIELDS = ['intent', 'type', 'city', 'area', 'size', 'rent', 'parking', 'bays', 'power', 'fitout', 'available', 'notes', 'name', 'phone', 'email'];
 await mkdir(path.join(DATA, 'photos'), { recursive: true });
@@ -36,7 +36,7 @@ createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x').pathname;
     if (url === '/api/enquiries') return req.method === 'POST' ? await save(req, res) : req.method === 'HEAD' ? res.writeHead(204).end() : reply(res, 405, { error: 'Not allowed.' });
-    const f = url === '/' ? '/index.html' : url;
+    const f = url.endsWith('/') ? url + 'index.html' : url;
     if (!PUBLIC.test(f) || f.includes('..')) return reply(res, 404, { error: 'Not found.' });
     const body = await readFile(path.join(ROOT, f)); res.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream', 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff' }); res.end(body);
   } catch (e) { if (e.code !== 'ENOENT') console.error(e); if (!res.headersSent) reply(res, e.code === 'ENOENT' ? 404 : 500, { error: e.code === 'ENOENT' ? 'Not found.' : 'We could not save that. Try again in a minute.' }); }

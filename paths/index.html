@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vacant to Signed: four paths to choose from</title><meta name="description" content="Four versions of the Vacant to Signed website. Open each one, then pick."><meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../img/icon.svg"><link rel="stylesheet" href="shared/ui.css">
+<style>
+html{background:#fff}body{margin:0;color:#14202b;font:400 18px/1.5 Instrument,system-ui,sans-serif}
+.top{padding:clamp(28px,4vw,56px) clamp(18px,3vw,48px);display:flex;gap:16px 40px;align-items:end;flex-wrap:wrap}.top h1{margin:0;font:500 clamp(34px,4.2vw,68px)/1 Instrument,sans-serif;letter-spacing:-.045em;max-width:15ch;flex:1 1 9em}.top p{margin:0;max-width:40ch;color:#4c5a66}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr}
+li a{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;text-decoration:none;color:var(--c)}
+li img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--o,50% 50%)}li .b{opacity:0;transition:opacity .9s}li a:is(:hover,:focus-visible) .b,li .seen .b{opacity:1}li a:focus-visible{outline:4px solid #14202b;outline-offset:-4px;z-index:2}
+li a::after{content:"";position:absolute;inset:0;background:var(--v)}
+li div{position:absolute;z-index:1;left:clamp(18px,2.4vw,40px);top:clamp(16px,2.2vw,36px);width:min(24ch,46%);transition:color .6s}li b{display:block;font:var(--f);font-size:clamp(26px,3.1vw,54px);line-height:1;letter-spacing:-.04em}li span{display:block;margin-top:.7em;font-size:clamp(15px,1.15vw,18px);line-height:1.4}
+.lift a:is(:hover,:focus-visible),.lift .seen{color:#fff}
+.foot{padding:28px clamp(18px,3vw,48px) 48px;color:#4c5a66;display:flex;gap:8px 32px;flex-wrap:wrap}.foot a{color:#14202b;text-underline-offset:4px}
+@media(max-width:760px){ol{grid-template-columns:1fr}li a{aspect-ratio:1/1}li div{width:min(24ch,50%)}}
+@media(prefers-reduced-motion:reduce){li .b,li div{transition:none}}
+</style></head>
+<body><main>
+<div class="top"><h1>Four ways to tell the same story</h1><p>Each one is a complete, working page. Open them one at a time, scroll to the end, then pick your favourite.</p></div>
+<ol>
+<li class="floor" style="--c:#10243c;--f:300 1em Hanken,sans-serif;--v:none"><a href="floor/"><img src="../img/paths/floor-a.webp" alt=""><img class="b" src="../img/paths/floor-b.webp" alt=""><div><b>1. The floor</b><span>One bare floor fills with people as you scroll.</span></div></a></li>
+<li class="lift" style="--c:#21192e;--f:650 1em Bricolage,sans-serif;--v:none"><a href="lift/"><img src="../img/paths/lift-a.webp" alt=""><img class="b" src="../img/paths/lift-b.webp" alt=""><div><b>2. The lift</b><span>Ride up eight floors, one step of the work on each.</span></div></a></li>
+<li class="yours" style="--c:#123b33;--f:400 1em Newsreader,serif;--v:linear-gradient(90deg,rgba(243,220,216,.95),rgba(243,220,216,.7) 30%,rgba(243,220,216,0) 55%)"><a href="yours/"><img src="../img/paths/yours-a.webp" alt=""><img class="b" src="../img/paths/yours-b.webp" alt=""><div><b>3. Your building</b><span>Owners describe their building and watch it fill.</span></div></a></li>
+<li class="walk" style="--c:#fff;--f:400 1em Marcellus,serif;--v:linear-gradient(120deg,rgba(20,14,8,.78),rgba(20,14,8,0) 58%)"><a href="walk/"><img src="../img/paths/walk-a.webp" alt=""><img class="b" src="../img/paths/walk-b.webp" alt=""><div><b>4. The walk</b><span>Walk through the building, room by room, to a full house.</span></div></a></li>
+</ol>
+<p class="foot"><span>People and buildings in the pictures are illustrations.</span><a href="../">See the earlier version</a></p>
+</main>
+<script>if(matchMedia('(hover:none)').matches){const o=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle('seen',x.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('li a').forEach(a=>o.observe(a))}</script>
+</body></html>

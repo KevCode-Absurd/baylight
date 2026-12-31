@@ -246,6 +246,7 @@ export function createScene(canvas, { small = false, still = false } = {}) {
     }
     // Very wide windows crop the hero like a cover photograph.
     const own = tall ? 944 / 2048 : 1.7778; if (!ex && W / H > own) fov = mix(2 * Math.atan(Math.tan(fov * Math.PI / 360) * own / (W / H)) * 180 / Math.PI, fov, mist);
+    if (view.cam) { pos.set(...view.cam.p); aim.set(...view.cam.a); fov = view.cam.f; }
     camera.fov = fov; camera.position.copy(pos); camera.lookAt(aim);
     const hero = 1 - mist, sx = tall ? 0 : -side * 0.17 * W, sy = ex ? 0 : tall ? mix(-0.07, 0.17, mist) * H : 0;
     camera.setViewOffset(W, H, sx, sy, W, H);
@@ -272,7 +273,7 @@ export function createScene(canvas, { small = false, still = false } = {}) {
 
   const p2 = V(0, 0, 0);
   return {
-    view, renderer, fit, people: asks,
+    view, scene, renderer, fit, people: asks,
     resize(w, h) { size(w, h, Math.min(maxRatio, ratio === 1 && W === 1 ? maxRatio : ratio)); },
     render(time) { U.uTime.value = still ? 0 : time; apply(); draw(); drawPhoto(); },
     // Drop detail one notch when a device cannot keep up.

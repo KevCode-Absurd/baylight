@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vacant to Signed: see your own building filled</title>
+<meta name="description" content="Describe your vacant commercial building in one sentence and see it filled. We do everything to lease it. You pay only on signing.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#f3dcd8">
+<link rel="icon" href="../../img/icon.svg"><link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2"><link rel="modulepreload" href="../../vendor/three/three.module.min.js"><link rel="modulepreload" href="../../vendor/three/three.core.min.js">
+<link rel="stylesheet" href="../shared/ui.css"><link rel="stylesheet" href="yours.css">
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js","three/addons/":"../../vendor/three/addons/"}}</script><script type="module" src="yours.js"></script>
+</head>
+<body>
+<a class="skip" href="#cost">Skip to the numbers</a>
+<header><a class="brand" href="#top">Vacant to Signed</a><button class="txt" data-list='{"intent":"question"}'>Contact us</button><button class="btn list">List your property</button></header>
+<main id="top">
+<div id="film"><canvas id="view" aria-label="A model of your building. Drag to turn it."></canvas>
+  <div id="ads" aria-hidden="true"><figure><img alt=""><figcaption></figcaption></figure><figure><img alt=""><figcaption></figcaption></figure><figure><img alt=""><figcaption></figcaption></figure></div>
+  <div id="over" aria-hidden="true"><b class="tag"></b><b class="tag"></b></div>
+  <form class="say on" data-s="0" onsubmit="return false"><h1>We lease your empty building, end to end. Tell us what you own.</h1>
+    <p class="fill">I own <label><span class="vh">Type of property</span><select id="type"><option value="Office">an office</option><option value="Showroom" selected>a showroom</option><option value="Warehouse">a warehouse</option><option value="Factory">a factory</option></select></label> in <label><span class="vh">City</span><select id="city"><option>Coimbatore</option><option>Trichy</option></select></label> with <span class="num"><button type="button" data-d="-1" data-for="floors" aria-label="One floor less">−</button><output id="floors">3</output><button type="button" data-d="1" data-for="floors" aria-label="One floor more">+</button></span> <span id="fw">floors</span>, <label><span class="vh">Total area in square feet</span><input id="size" inputmode="numeric" value="12,000" maxlength="8"></label> sq ft and parking for <span class="num"><button type="button" data-d="-1" data-for="cars" aria-label="One car less">−</button><output id="cars">6</output><button type="button" data-d="1" data-for="cars" aria-label="One car more">+</button></span> <span id="cw">cars</span>.</p>
+    <div class="acts"><button class="btn" type="button" id="fillit">Fill my building</button><button class="btn soft list" type="button">List it with these details</button></div></form>
+  <div class="say" data-s="1"><h2>First we visit and measure</h2><p data-t="We walk {floors} in {city}, check the power, the parking and the papers, and write it all down."></p></div>
+  <div class="say" data-s="2"><h2>Then we film every corner</h2><p data-t="All {size} sq ft of it, in good light, by a proper crew. We pay for the crew."></p></div>
+  <div class="say" data-s="3"><h2>We advertise it with our money</h2><p data-t="These are drawn from your building just now. Yours would run across {city}, and we would pay for them."></p></div>
+  <div class="say" data-s="4"><h2>We bring the right people</h2><p>We take the calls, turn away the time wasters and walk the serious ones through with you, or for you.</p></div>
+  <div class="say" data-s="5"><h2>Both sides sign</h2><p>We see the agreement through. Only then do you pay our commission.</p></div>
+  <div class="say" data-s="6"><h2>This is your building, full</h2><p data-t="{floors} at work in {city}. It starts with one form."></p><div class="acts"><button class="btn list">List it with these details</button></div></div>
+</div>
+<div id="track" aria-hidden="true"></div>
+<section id="cost"><h2>What standing empty has cost you</h2>
+  <p class="sum">Empty for <label><span class="vh">Months empty</span><input id="months" type="range" min="1" max="24" value="6"></label> <b id="mo"></b> expecting ₹<label><span class="vh">Rent per square foot per month</span><input id="rate" inputmode="numeric" value="40" maxlength="3"></label> a sq ft each month</p>
+  <output id="lost" for="months rate size"></output><p class="note">That is your area, times your rent, times the months. What our work costs you while we look for the tenant: <strong>nothing</strong>.</p></section>
+<section id="ask"><h2>The part you worry about</h2><dl><div><dt>What if you do not find a tenant?</dt><dd>Then you owe us nothing. We carry the cost of the filming and the advertising.</dd></div><div><dt>Am I tied to you?</dt><dd>No. There is no lock-in and no commitment when you list.</dd></div><div><dt>Do I have to be there?</dt><dd>No. We arrange the visits and go to every one. Come along if you like.</dd></div><div><dt>When do I pay?</dt><dd>Once, after you and the tenant have both signed.</dd></div></dl><button class="btn list">List your property</button></section>
+</main>
+<footer><span class="brand">Vacant to Signed</span><p>Coimbatore and Trichy. Chennai soon. The model is an illustration.</p><button class="txt" data-list='{"intent":"space"}'>Looking for space?</button></footer>
+</body></html>
