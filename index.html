@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baylight: vacant commercial property, leased for you</title>
+<meta name="description" content="We verify, film, advertise and show your vacant commercial property in Coimbatore and Trichy. You pay nothing until the agreement is signed.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e8eff3">
+<meta property="og:title" content="From vacant to signed, we handle all of it">
+<meta property="og:description" content="Offices, showrooms, warehouses and factories in Coimbatore and Trichy. Nothing to pay until the agreement is signed.">
+<meta property="og:image" content="https://kevcode-absurd.github.io/baylight/img/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/dawn.webp" media="(min-aspect-ratio: 801/1000)">
+<link rel="preload" as="image" href="img/dawn-p.webp" media="(max-aspect-ratio: 80/100)">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/form.js"></script>
+</head>
+<body>
+<a class="skip" href="#list">Skip to the listing form</a>
+<div id="stage" aria-hidden="true"><canvas id="view"></canvas><div id="dusk"></div><div class="veil"></div><div class="veil flip"></div><div id="marks"></div></div>
+
+<header id="top">
+  <a class="brand" href="#start"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 25V8l11-5 11 5v17h-6V11.500l-5-2.300-5 2.300V25z"/><path class="sun" d="M11 25v-6a3 3 0 0 1 6 0v6z"/></svg>Baylight</a>
+  <nav aria-label="Main"><a href="#story">How it works</a><a href="#cost">What it costs</a><a href="#explore">See a space</a><a href="#list" data-intent="question">Contact us</a></nav>
+  <a class="btn" href="#list" data-intent="property">List your property</a>
+</header>
+
+<main>
+  <section id="start" class="scene hero" data-scene="0">
+    <div class="copy">
+      <h1><span class="ln"><span>From vacant to signed,</span></span> <span class="ln"><span>we handle all of it</span></span></h1>
+      <div class="low"><div><p>We verify your commercial property, film it, advertise it, meet the tenants and see the agreement through. You pay nothing until it is signed.</p><p class="foot">Coimbatore and Trichy. Chennai soon.</p></div>
+      <div class="acts"><a class="btn" href="#list" data-intent="property">List your property</a><a class="btn quiet" href="#story">See how it works</a></div></div>
+    </div>
+  </section>
+
+  <div id="story">
+    <section class="scene left" data-scene="1"><div class="copy"><h2>It starts with an empty floor</h2><p>The building is ready. The right tenant hasn't found it yet. This is where we come in.</p></div></section>
+    <section class="scene right" data-scene="2" data-step="Listed"><div class="copy"><h2>You tell us about it</h2><p>One short form: the space, the rent you expect and a few photos. That is your part done.</p></div></section>
+    <section class="scene left" data-scene="3" data-step="Verified"><div class="copy"><h2>We come and verify it</h2><p>We visit, measure the floor, check access, power and parking, and confirm it is ready to show.</p></div></section>
+    <section class="scene right" data-scene="4" data-step="Filmed"><div class="copy"><h2>We film and photograph it</h2><p>Every room, the entrance and the parking, shot properly and in good light.</p></div></section>
+    <section class="scene left" data-scene="5" data-step="In 3D"><div class="copy"><h2>We build it in 3D</h2><p>Tenants can walk the floor and picture their own desks, shelves or machines on it before they visit.</p></div></section>
+    <section class="scene right" data-scene="6" data-step="Advertised"><div class="copy"><h2>We advertise it</h2><p>We put it in front of businesses looking for space in your city. We run the ads, and we pay for them.</p></div></section>
+    <section class="scene left" data-scene="7" data-step="Screened"><div class="copy"><h2>We take every call</h2><p>We ring each enquiry back and check size, budget and move-in date. You only hear about the serious ones.</p></div></section>
+    <section class="scene right" data-scene="8" data-step="Visited"><div class="copy"><h2>We join every visit</h2><p>We fix the time, meet the tenant at the door and answer their questions on the floor.</p></div></section>
+    <section class="scene left" data-scene="9" data-step="Signed"><div class="copy"><h2>You sign, then you pay</h2><p>We stay until the agreement is signed. Our commission falls due then, and not a day before.</p></div></section>
+    <section class="scene hero end" data-scene="10"><div class="copy"><h2>And the lights come on</h2><div class="low"><p>Your building is earning again, and all you did was fill in one form.</p><div class="acts"><a class="btn" href="#list" data-intent="property">List your property</a></div></div></div></section>
+  </div>
+  <ol id="rail" aria-label="Steps from listed to signed"></ol>
+
+  <section id="empty" aria-labelledby="em-h">
+    <div class="pin">
+      <img class="ph" src="img/empty.webp" alt="An empty office floor in morning sun" width="1920" height="1080" loading="lazy">
+      <div class="let"><img class="ph" src="img/fitted.webp" alt="The same floor furnished, with people working" width="1920" height="1080" loading="lazy"></div>
+      <span class="edge" aria-hidden="true"></span>
+      <div class="bill">
+        <h2 id="em-h">What is an empty floor costing you?</h2>
+        <label>Rent you expect, per month <output id="o-rent">₹1,20,000</output><input id="c-rent" type="range" min="20000" max="1000000" step="10000" value="120000"></label>
+        <label>Months it has been vacant <output id="o-mon">3</output><input id="c-mon" type="range" min="1" max="24" value="3"></label>
+        <p class="sum" aria-live="polite"><b id="c-sum">₹3,60,000</b><span id="c-say">in rent you have not earned</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cost" class="sheet">
+    <div class="wrap cost">
+      <div class="lead"><h2>Your bill, until the day you sign</h2><p>No upfront cost and no commitment. If we don't bring you a tenant, the work was on us.</p><img src="img/meeting.webp" alt="An agent opening the door of a vacant building for two visitors" width="1100" height="1085" loading="lazy"></div>
+      <table>
+        <caption class="vh">What you pay at each stage</caption>
+        <thead><tr><th scope="col">Our work</th><th scope="col">You pay</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Site visit and verification</th><td>₹0</td></tr>
+          <tr><th scope="row">Film and photography</th><td>₹0</td></tr>
+          <tr><th scope="row">3D model of the space</th><td>₹0</td></tr>
+          <tr><th scope="row">Advertising</th><td>₹0</td></tr>
+          <tr><th scope="row">Calls and tenant checks</th><td>₹0</td></tr>
+          <tr><th scope="row">Accompanied visits</th><td>₹0</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Agreement signed</th><td>Our commission</td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section id="types" class="sheet">
+    <div class="wrap"><div class="tw"><h2>Commercial property only</h2><p>Each kind of business looks for something different, so we check and show each kind of space differently.</p></div>
+    <ul class="panels">
+      <li class="on"><button type="button" aria-expanded="true"><img src="img/fitted.webp" alt="An office floor in use" loading="lazy"><span>Office</span></button><div><p>Seats that fit, power backup, lifts and parking.</p><a class="btn" href="#list" data-intent="property" data-type="Office">List an office</a></div></li>
+      <li><button type="button" aria-expanded="false"><img src="img/showroom.webp" alt="A furniture showroom with street glass" loading="lazy"><span>Showroom</span></button><div><p>Frontage, visibility from the road and space for a sign.</p><a class="btn" href="#list" data-intent="property" data-type="Showroom">List a showroom</a></div></li>
+      <li><button type="button" aria-expanded="false"><img src="img/warehouse.webp" alt="A high-bay warehouse aisle" loading="lazy"><span>Warehouse</span></button><div><p>Clear height, floor strength and room for trucks to turn.</p><a class="btn" href="#list" data-intent="property" data-type="Warehouse">List a warehouse</a></div></li>
+      <li><button type="button" aria-expanded="false"><img src="img/factory.webp" alt="Machines on a bright factory floor" loading="lazy"><span>Factory</span></button><div><p>Power load, crane height and approvals.</p><a class="btn" href="#list" data-intent="property" data-type="Factory">List a factory</a></div></li>
+    </ul></div>
+  </section>
+
+  <section id="explore" aria-labelledby="ex-h">
+    <div class="ex-head"><h2 id="ex-h">One floor, four futures</h2><p>This is what tenants get to see. Change the business, pull the slider, or step inside.</p></div>
+    <div id="orbit" tabindex="0" role="application" aria-label="3D model of the floor. Drag, or use the arrow keys, to turn it."></div>
+    <div class="ex-panel">
+      <fieldset class="seg" id="fits"><legend class="vh">Business</legend>
+        <label><input type="radio" name="fit" value="office" checked><span>Office</span></label><label><input type="radio" name="fit" value="showroom"><span>Showroom</span></label><label><input type="radio" name="fit" value="warehouse"><span>Warehouse</span></label><label><input type="radio" name="fit" value="factory"><span>Factory</span></label></fieldset>
+      <label class="wipe"><span>Vacant</span><input id="fill" type="range" min="0" max="100" value="55" aria-label="How much of the floor is fitted out"><span>Fitted out</span></label>
+      <fieldset class="seg" id="looks"><legend class="vh">View</legend>
+        <label><input type="radio" name="look" value="3d" checked><span>3D</span></label><label><input type="radio" name="look" value="in"><span>Inside</span></label><label><input type="radio" name="look" value="plan"><span>Plan</span></label></fieldset>
+    </div>
+  </section>
+
+  <section id="cities" aria-label="Where we work">
+    <a class="city" href="#list" data-intent="property" data-city="Coimbatore"><img src="img/coimbatore.webp" alt="" loading="lazy"><span><b>Coimbatore</b>List a property here</span></a>
+    <a class="city" href="#list" data-intent="property" data-city="Trichy"><img src="img/trichy.webp" alt="" loading="lazy"><span><b>Trichy</b>List a property here</span></a>
+    <p>Chennai is next. <a href="#list" data-intent="property" data-city="Chennai">Tell us about a Chennai property</a></p>
+  </section>
+
+  <section id="list" class="sheet">
+    <div class="wrap list">
+      <aside><h2 id="list-h">Tell us about your property</h2><p id="list-p">It takes about three minutes. Skip anything you don't know yet.</p><p id="brief" aria-live="polite"></p></aside>
+      <form id="form" novalidate>
+        <fieldset class="seg wide"><legend class="vh">What would you like to do?</legend>
+          <label><input type="radio" name="intent" value="property" checked><span>List a property</span></label><label><input type="radio" name="intent" value="space"><span>Find a space</span></label><label><input type="radio" name="intent" value="question"><span>Ask a question</span></label></fieldset>
+        <div class="part" data-for="property space">
+          <fieldset class="types"><legend>Type of property</legend>
+            <label><input type="radio" name="type" value="Office" checked><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M9 33V4h20v29M29 14h11v19M4 33h40M14 10h4M20 10h4M14 16h4M20 16h4M14 22h4M20 22h4M17 33v-5h4v5M33 20h3M33 26h3"/></svg><span>Office</span></label>
+            <label><input type="radio" name="type" value="Showroom"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 33h40M7 33V12h34v21M4 12l4-7h32l4 7zM12 28V17h15v11zM31 33V17h6v16"/></svg><span>Showroom</span></label>
+            <label><input type="radio" name="type" value="Warehouse"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 33V13L24 4l20 9v20zM12 33V18h24v15M12 23h24M12 28h24"/></svg><span>Warehouse</span></label>
+            <label><input type="radio" name="type" value="Factory"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 33V16l11 6v-6l11 6v-6l9 5V4h6v29zM11 28h4M20 28h4M29 28h4"/></svg><span>Factory</span></label></fieldset>
+          <div class="grid">
+            <label>City<select name="city"><option>Coimbatore</option><option>Trichy</option><option value="Chennai">Chennai (opening soon)</option></select></label>
+            <label>Area or street<input name="area" autocomplete="off" placeholder="Peelamedu"></label>
+            <label><span data-l="Size in sq ft|Size you need, in sq ft">Size in sq ft</span><input name="size" inputmode="numeric" placeholder="3,600"></label>
+            <label><span data-l="Rent you expect, per month|Budget, per month">Rent you expect, per month</span><span class="pre"><i>₹</i><input name="rent" inputmode="numeric" placeholder="1,20,000"></span></label>
+          </div>
+          <fieldset class="chips"><legend>Parking</legend>
+            <label><input type="radio" name="parking" value="None"><span>None</span></label><label><input type="radio" name="parking" value="Bikes only"><span>Bikes only</span></label><label><input type="radio" name="parking" value="Cars and bikes"><span>Cars and bikes</span></label><label><input type="radio" name="parking" value="Trucks"><span>Trucks can load</span></label></fieldset>
+          <label id="bays" class="short" hidden>How many cars?<input name="bays" inputmode="numeric" placeholder="6"></label>
+          <fieldset class="chips"><legend>Condition</legend>
+            <label><input type="radio" name="fitout" value="Bare shell"><span>Bare shell</span></label><label><input type="radio" name="fitout" value="Partly fitted"><span>Partly fitted</span></label><label><input type="radio" name="fitout" value="Fully fitted"><span>Fully fitted</span></label></fieldset>
+          <div class="grid">
+            <label>Power supply<select name="power"><option value="">Not sure</option><option>Single phase</option><option>Three phase</option><option>High tension</option></select></label>
+            <label><span data-l="Available from|Move in by">Available from</span><input name="available" type="date"></label>
+          </div>
+        </div>
+        <div class="part" data-for="property">
+          <div id="drop"><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><label for="photos"><b>Add photos</b><span>Drop them here or choose from your phone. JPG, PNG or WebP, up to 12.</span></label><ul id="thumbs"></ul></div>
+        </div>
+        <label><span data-l="Anything else we should know?|Anything else we should know?|Your question">Anything else we should know?</span><textarea name="notes" rows="3"></textarea></label>
+        <div class="grid">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+91"></label>
+        </div>
+        <p id="err" role="alert" hidden></p>
+        <p id="demo" hidden>This is a design preview. Nothing you type here is saved or sent to anyone.</p>
+        <button class="btn" type="submit">Send my property</button>
+      </form>
+      <div id="done" tabindex="-1" hidden><h3></h3><p></p><button class="btn quiet" type="button">Start another</button></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span class="brand">Baylight</span><p>Commercial property leasing in Coimbatore and Trichy. Baylight is a working name, and the pictures are illustrations.</p><a href="#start">Back to top</a></div></footer>
+</body>
+</html>

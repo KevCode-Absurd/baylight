@@ -1,0 +1,4 @@
+data/
+dev.html
+node_modules/
+.env*
