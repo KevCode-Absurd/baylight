@@ -48,6 +48,6 @@ form.addEventListener('submit', async e => {
   const h = done.querySelector('h3'), t = done.querySelector('p'); h.textContent = live ? 'We have it' : 'That is how it will feel'; t.textContent = live ? `Thank you, ${n.value.trim()}. We will call ${p.value.trim()} to take it from here.` : 'This is a design preview, so nothing was saved or sent. On the finished site, we would now call you back.';
   form.hidden = true; done.hidden = false; done.focus(); done.scrollIntoView({ block: 'center' });
 });
-// GitHub Pages has no database, so say so plainly there.
-(async () => { if (!/\.github\.io$/.test(location.hostname)) try { live = (await fetch('api/enquiries', { method: 'HEAD' })).status === 204; } catch { /* stays a preview */ } $('#demo').hidden = live; })();
+// GitHub Pages has no database; the closing message says so after sending.
+(async () => { if (!/\.github\.io$/.test(location.hostname)) try { live = (await fetch('api/enquiries', { method: 'HEAD' })).status === 204; } catch { /* stays a preview */ } })();
 mode();
